@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic AI Credit Score</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js for graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Dynamic AI Credit Scoring</h1>
+      <p>Behavior-adaptive credit score powered by your JPM project</p>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: INPUT FORM (COMMON MAN MODE) -->
+      <section class="card form-card">
+        <h2>Customer Profile</h2>
+        <form id="score-form">
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" type="number" value="28" required />
+          </div>
+
+          <div class="field">
+            <label for="income">Monthly Income (₹)</label>
+            <input id="income" type="number" value="45000" required />
+          </div>
+
+          <div class="field">
+            <label for="employment_years">Years in Current Job</label>
+            <input id="employment_years" type="number" value="3" required />
+          </div>
+
+          <div class="field">
+            <label for="existing_loans">Number of Existing Loans / Credit Cards</label>
+            <input id="existing_loans" type="number" value="1" required />
+          </div>
+
+          <h3>Card & Loan Usage (Last 30 Days)</h3>
+
+          <div class="field">
+            <label for="credit_limit">
+              Total Credit Limit (₹)
+              <small>(Example: sum of all card limits)</small>
+            </label>
+            <input id="credit_limit" type="number" value="100000" required />
+          </div>
+
+          <div class="field">
+            <label for="amount_spent">
+              Amount Spent This Month (₹)
+              <small>(Approx total card/loan spending)</small>
+            </label>
+            <input id="amount_spent" type="number" value="65000" required />
+          </div>
+
+          <div class="field">
+            <label for="payments_due">
+              How many EMIs/bills were due this month?
+            </label>
+            <input id="payments_due" type="number" value="5" required />
+          </div>
+
+          <div class="field">
+            <label for="payments_on_time">
+              How many of them did you pay on time?
+            </label>
+            <input id="payments_on_time" type="number" value="5" required />
+          </div>
+
+          <div class="field">
+            <label for="late_payments_30d">
+              EMIs/bills late by more than 30 days (last 30 days)
+            </label>
+            <input id="late_payments_30d" type="number" value="1" required />
+          </div>
+
+          <div class="field">
+            <label for="avg_txn_amount_30d">
+              Average transaction amount (₹)
+              <small>(Rough guess is fine)</small>
+            </label>
+            <input id="avg_txn_amount_30d" type="number" value="1800" required />
+          </div>
+
+          <button type="submit" id="scoreBtn">Get Advanced Score</button>
+          <p id="status" class="status"></p>
+        </form>
+      </section>
+
+      <!-- RIGHT: SCORE + GRAPHS + EXPLANATION + SUGGESTIONS -->
+      <section class="card result-card">
+        <h2>Score Overview</h2>
+
+        <div class="score-display">
+          <span>Credit Score</span>
+          <div id="score-value">—</div>
+          <small>Range: 300 – 900</small>
+        </div>
+
+        <div class="charts">
+          <div class="chart-block">
+            <h3>Score Gauge</h3>
+            <canvas id="gaugeChart"></canvas>
+          </div>
+          <div class="chart-block">
+            <h3>Score Components</h3>
+            <canvas id="componentsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="explanation">
+          <h3>Score Explanation</h3>
+          <ul id="explanation-list"></ul>
+        </div>
+
+        <div class="explanation">
+          <h3>How to Improve Your Score</h3>
+          <ul id="suggestion-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
